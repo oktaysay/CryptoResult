@@ -1,0 +1,84 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "44. Tesis";
+}
+<script src="~/Scripts/jquery-3.4.1.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+<div class="jumbotron" style="width: 120%; height: 90%; ">
+    <p class="lead">@ViewBag.Title</p>
+</div>
+<!DOCTYPE html>
+<html>
+<body ng-app="myApp" ng-controller="myCtrl">
+    <ul>
+        <li>Mikser1: {{Hamur_Mikser_Run_Status }}</li>
+    </ul>
+    <div>
+        <object type="image/svg+xml" data='~/fonts/Line_Karaman44.svg' style="width: 120%; height: 110%;">
+        </object>
+    </div>
+    <script>
+
+        /*****-------------------------------------------------------------------------------------------*****/
+        var app = angular.module('myApp', []);
+        app.controller('myCtrl', function ($scope, $http) {
+            // Veri Toplama Sistemi (SCADA) API'sı üzerinden "arRecieveData" değişkenine alır
+            //$http.post('http://127.0.0.1:1971/apiV1/readDatapoints',
+            //    {
+            //        arRecieve: {
+            //            Datapoints: [{
+            //                Name: 'K_1044_HAMUR_MIKSERI1_RUN'
+            //            }]
+            //        }
+            //    },
+            //    {
+            //        headers:
+            //        {
+            //            'Content-Type': 'application/json'
+            //        }
+            //    })
+            //    .then(function (response) {
+            //        // "Hamur_Mikser_Run_Status" değişkenini "arRecieveData" değişkeninin bir özelliğine bağla
+            //        $scope.Hamur_Mikser_Run_Status = response.data[1].Value;
+            //    })
+            //    .catch(function (error) {
+            //        console.log(error);
+            //    });
+            $http.get('/fonts/Line_Karaman44.svg').then(function (response) {
+                $scope.Hamur_Mikser_Run_Status = "Test";
+                var xmlString = response.data;
+                var parser = new DOMParser();
+                var xmlDoc = parser.parseFromString(xmlString, 'text/xml');
+                var svgElement = angular.element(document.querySelector('object')).contents().find('svg');
+                if (svgElement) {
+                    var mikserElement = svgElement.find('#mikser');
+                    if (mikserElement) {
+                        mikserElement.find('polygon').css('fill', 'red');
+                    }
+                    var sgoutmaTuneli = svgElement.find('#sogutma_tuneli');
+                    if (sgoutmaTuneli) {
+                        sgoutmaTuneli.find('polygon').css('fill', 'green');
+                    }
+                    var koliYapistirma = svgElement.find('#koli_yapistirma');
+                    if (koliYapistirma) {
+                        koliYapistirma.find('polygon').css('fill', 'green');
+                    }
+                    var ambalaj5 = svgElement.find('#AMBALAJ5');
+                    if (ambalaj5) {
+                        ambalaj5.find('polygon').css('fill', 'red');
+                    }
+                }
+
+
+
+            }).catch(function (error) {
+                console.log(error);
+            });
+
+
+        });
+
+
+    </script>
+</body>
+</html>

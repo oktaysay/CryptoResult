@@ -1,0 +1,320 @@
+﻿@model CryptoResult.Models.CryptoDynamicModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Güncel Değerler";
+}
+@*<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.3/css/all.css" integrity="sha384-SZXxX4whJ79/gErwcOYf+zWLeJdY/qpuqC4cAa9rOGUstPomtqpuNWT9wdPEn2fk" crossorigin="anonymous">
+
+    <button><i class="fas fa-certificate"></i> test</button>*@
+
+@Scripts.Render("~/bundles/jquery")
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+<script src="~/lib/assetss/js/pages/crud/datatables/extensions/buttons.js"></script>
+<link rel="stylesheet" href="//cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+<script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/select/1.6.2/js/dataTables.select.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&subset=latin,latin-ext" />
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.18.2/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.24/build/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.24/build/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.2.4/js/buttons.html5.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.2.1/js/buttons.print.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.19.1/dist/bootstrap-table.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.6/chosen.jquery.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.19.1/dist/extensions/auto-refresh/bootstrap-table-auto-refresh.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.19.1/dist/bootstrap-table.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.19.1/dist/extensions/auto-refresh/bootstrap-table-auto-refresh.min.js"></script>
+<script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js"></script>
+<script src="//cdn.datatables.net/1.10.13/js/jquery.dataTables.min.js"></script>
+<script src="//cdn.datatables.net/buttons/1.2.4/js/dataTables.buttons.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="//cdn.datatables.net/buttons/1.2.4/js/buttons.html5.min.js"></script>
+<script src="//cdn.datatables.net/buttons/1.2.4/js/buttons.print.min.js"></script>
+<script src="//cdn.datatables.net/buttons/1.2.4/js/buttons.colVis.min.js"></script>
+<link href="//cdn.datatables.net/1.10.13/css/jquery.dataTables.min.css" rel=" stylesheet" />
+<link href="//cdn.datatables.net/buttons/1.2.4/css/buttons.dataTables.min.css" rel=" stylesheet" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.css" />
+
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.css" />
+
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.js"></script>
+
+<link rel="stylesheet" href="hhttps://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+
+<link rel="stylesheet" href="hhttps://cdn.datatables.net/select/1.6.2/css/select.dataTables.min.css" />
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+
+<link href="https://unpkg.com/bootstrap-table@1.19.1/dist/bootstrap-table.min.css" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+<link href="https://unpkg.com/bootstrap-table@1.18.2/dist/bootstrap-table.min.css" rel="stylesheet">
+
+<script src="https://unpkg.com/bootstrap-table@1.18.2/dist/bootstrap-table.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.18.2/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
+<script src="~/assets/js/datatables.checkboxes.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&subset=latin,latin-ext" />
+
+
+<link href="https://unpkg.com/bootstrap-table@1.19.1/dist/bootstrap-table.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<script src="https://unpkg.com/bootstrap-table@1.19.1/dist/bootstrap-table.min.js"></script>
+
+<script src="https://unpkg.com/bootstrap-table@1.19.1/dist/extensions/auto-refresh/bootstrap-table-auto-refresh.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.6/chosen.jquery.min.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-111121915-3"></script>
+
+<link href="https://unpkg.com/bootstrap-table@1.18.2/dist/bootstrap-table.min.css" rel="stylesheet">
+
+<script src="https://unpkg.com/bootstrap-table@1.18.2/dist/bootstrap-table.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.18.2/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+
+<link href="https://unpkg.com/bootstrap-table@1.19.1/dist/bootstrap-table.min.css" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&subset=latin,latin-ext" />
+
+<script src="//cdn.datatables.net/plug-ins/1.13.4/sorting/natural.js"></script>
+<script src="//cdn.datatables.net/plug-ins/1.13.4/sorting/custom-data-source/dom-checkbox.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+@*<script src="https://unpkg.com/lightweight-charts@3.2.0/dist/lightweight-charts.standalone.production.js"></script>*@
+@*<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js"></script>*@
+
+<div class="jumbotron">
+    <p class="lead">@ViewBag.Title</p>
+</div>
+<div class="row" style="margin-bottom: 30px;">
+    <div class="col-sm-12">
+        <div class="col-sm-6">
+            <span>Fib Destek</span>
+            <canvas id="fibDestek"></canvas>
+        </div>
+        <div class="col-sm-6">
+            <span>Fib Direnç</span>
+            <canvas id="fibDirenc"></canvas>
+        </div>
+    </div>
+</div>
+<div class="row" style="margin-bottom: 30px; text-indent: 6ch">
+    <div class="tradingview-widget-container">
+        <div id="tradingview_123"> </div>
+    </div>
+</div>
+<div class="row" style="margin-bottom: 30px;">
+    <div class="col-sm-12">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title" style="color:darkblue">Altın Alış Değerleri</h4>
+                        @foreach (var entry in Model.PricesGold)
+                        {
+                            <div class="form-row">
+                                <label>@entry.Key:</label>
+                                <span>@entry.Value</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title" style="color:darkblue">Altın Satış Değerleri</h4>
+                        @foreach (var entry in Model.PricesGoldSatis)
+                        {
+                            <div class="form-row">
+                                <label>@entry.Key:</label>
+                                <span>@entry.Value</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title" style="color:darkblue">4h Kapanış Değerleri</h4>
+                        @foreach (var entry in Model.BinanceKlinesResponse)
+                        {
+                            <div class="form-row">
+                                <label>@entry.Key:</label>
+                                <span>@((Convert.ToDecimal(entry.Value) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<h4 style="color: darkblue; margin-bottom:1em;">Kripto Değerleri</h4>
+<div class="table-responsive full-width">
+    <table class="table table-striped table-bordered table-hover dataTable" id="priceTable"
+           data-show-columns="true"
+           data-filter-control="true">
+        <thead>
+            <tr>
+                <th data-field="symbol" data-sortable="true">Symbol</th>
+                <th data-field="price" data-sortable="true">Price</th>
+            </tr>
+        </thead>
+        @if (Model != null)
+        {
+            <tbody>
+                @foreach (var item in Model.Prices)
+                {
+                    <tr>
+                        <td>@item.Key</td>
+                        <td>@item.Value.ToString("0.00")</td>
+                    </tr>
+                }
+            </tbody>
+        }
+    </table>
+</div>
+
+<script type="text/javascript">
+    //setInterval(function () {
+    //    location.reload();
+    //}, 5000);
+
+        var priceTable;
+        priceTable = $('#priceTable').dataTable().fnDestroy();
+        $("#priceTable").DataTable({
+            responsive: true,
+            autoWidth: false,
+            destroy: true
+        });
+
+
+    var ctx = document.getElementById('fibDestek').getContext('2d');
+var myChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: [@foreach (var item in Model.FibDestek) {
+                    @: "@item.Key.ToString()",
+            }],
+        datasets: [{
+            label: 'BTC/USDT',
+            data: [@foreach (var item in Model.FibDestek) {
+                    @: "@Convert.ToUInt32(@item.Value)",
+                }],
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            yAxes: [{
+                ticks: {
+                    beginAtZero: false
+                }
+            }]
+        }
+    }
+});
+
+    var ctxDirenc = document.getElementById('fibDirenc').getContext('2d');
+    var myChart = new Chart(ctxDirenc, {
+    type: 'bar',
+    data: {
+        labels: [@foreach (var item in Model.FibDirenc) {
+                    @: "@item.Key.ToString()",
+            }],
+        datasets: [{
+            label: 'BTC/USDT',
+            data: [@foreach (var item in Model.FibDirenc) {
+                    @: "@Convert.ToUInt32(@item.Value)",
+                }],
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            yAxes: [{
+                ticks: {
+                    beginAtZero: false
+                }
+            }]
+        }
+    }
+    });
+
+        new TradingView.widget(
+            {
+                "width": 980,
+                "height": 400,
+                "symbol": "CRYPTOCAP:USDT.D",
+                "interval": "D",
+                "timezone": "Etc/UTC",
+                "theme": "dark",
+                "style": "1",
+                "locale": "tr",
+                "toolbar_bg": "#f1f3f6",
+                "enable_publishing": false,
+                "allow_symbol_change": true,
+                "container_id": "tradingview_123"
+            }
+        );
+
+</script>
+<style>
+
+    .form-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .form-row label {
+            margin-right: 10px;
+            min-width: 100px;
+        }
+
+
+    #priceTable {
+        width: 100%;
+        overflow-x: auto;
+    }
+</style>
