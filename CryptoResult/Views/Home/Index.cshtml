@@ -119,6 +119,7 @@
         </div>
         <div class="col-sm-6">
             <span>Fib Direnç</span>
+            @*<canvas id="myChart"></canvas>*@
             <canvas id="fibDirenc"></canvas>
         </div>
     </div>
@@ -163,7 +164,7 @@
                 <div class="card">
                     <div class="card-body">
                         <h4 class="card-title" style="color:darkblue">4h Kapanış Değerleri</h4>
-                        @foreach (var entry in Model.BinanceKlinesResponse)
+                        @foreach (var entry in Model.BinanceKlinesResponse.OrderByDescending(e => e.Key))
                         {
                             <div class="form-row">
                                 <label>@entry.Key:</label>
@@ -172,6 +173,40 @@
                         }
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 style="color: darkblue; margin-bottom:1em;">BTCUSDT Fiyat Analizi</h4>
+
+<div class="row" style="margin-bottom: 30px;">
+    <div class="col-sm-4">
+        <div class="card">
+            <div class="card-body">
+                @if (Model.PriceViewModel != null)
+                {
+                    <p><strong>Güncel Fiyat:</strong>    @((Convert.ToDecimal(@Model.PriceViewModel.CurrentPrice) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</p>
+                    <p><strong>Max Price (52):</strong>@((Convert.ToDecimal(@Model.PriceViewModel.MaxPrice) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</p>
+                    <p><strong>Min Price (9):</strong> @((Convert.ToDecimal(@Model.PriceViewModel.MinPrice) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</p>
+                    <p><strong>Tenkan Sen (Conversion Line):</strong> @((Convert.ToDecimal(@Model.PriceViewModel.ConversionLine) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</p>
+                    <p><strong>Kijun Sen (Base Line):</strong> @((Convert.ToDecimal(@Model.PriceViewModel.BaseLine) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</p>
+
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card">
+            <div class="card-body">
+                @if (Model.PriceViewModel != null)
+                {
+                    <p><strong>Senkou Span A:</strong> @((Convert.ToDecimal(@Model.PriceViewModel.LeadingSpanA) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</p>
+                    <p><strong>Senkou Span B:</strong> @((Convert.ToDecimal(@Model.PriceViewModel.LeadingSpanB) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</p>
+                    <p><strong>Alım/Satış Sinyali:</strong> @Model.PriceViewModel.Signal</p>
+                    <p><strong>Stop-loss Fiyatı:</strong>@((Convert.ToDecimal(@Model.PriceViewModel.StopLossPrice) / 100000000m).ToString("N2", new System.Globalization.CultureInfo("tr-TR")).Replace(".", ","))</p>
+                }
+
             </div>
         </div>
     </div>
@@ -201,6 +236,7 @@
         }
     </table>
 </div>
+
 
 <script type="text/javascript">
     //setInterval(function () {
@@ -295,7 +331,39 @@ var myChart = new Chart(ctx, {
                 "allow_symbol_change": true,
                 "container_id": "tradingview_123"
             }
-        );
+    );
+
+
+
+    // Grafik verilerini tanımla
+    //var temperatures = [25, 28, 27, 30, 29, 31];
+    //var days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    //// Grafik elementini seç
+    //var ctx1 = document.getElementById('myChart').getContext('2d');
+
+    //// Grafik oluştur
+    //var chart = new Chart(ctx1, {
+    //    type: 'line',
+    //    data: {
+    //        labels: days,
+    //        datasets: [{
+    //            label: 'Hava Durumu',
+    //            data: temperatures,
+    //            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+    //            borderColor: 'rgba(75, 192, 192, 1)',
+    //            borderWidth: 1
+    //        }]
+    //    },
+    //    options: {
+    //        responsive: false,
+    //        scales: {
+    //            y: {
+    //                beginAtZero: true
+    //            }
+    //        }
+    //    }
+    //});
 
 </script>
 <style>

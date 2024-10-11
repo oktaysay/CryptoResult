@@ -23,6 +23,13 @@ using RestSharp;
 using System.Numerics;
 using System.Reflection;
 using System.Xml.Linq;
+using System;
+using System.IO;
+using System.Net;
+using Newtonsoft.Json.Linq;
+using System.Linq;
+using OxyPlot;
+
 
 namespace CryptoResult.Controllers
 {
@@ -44,7 +51,6 @@ namespace CryptoResult.Controllers
         public ActionResult About()
         {
             ViewBag.Message = "Your application description page.";
-
             return View();
         }
 
@@ -70,6 +76,7 @@ namespace CryptoResult.Controllers
             var binanceKlines = getBinanceKlines("BTCUSDT", "4h", 6, model);
             var getGold = getPriceGold(model);
             var getCrypto = getCryptoResult(model);
+            var getIchimoku = Task(model);
 
             return model;
         }
@@ -137,7 +144,7 @@ namespace CryptoResult.Controllers
                  low = maxValue;
             }
             double range = high - low;
-            double[] retracementLevels = new double[] { 0.144, 0.236, 0.382, 0.5, 0.618, 0.707, 0.786 };
+            double[] retracementLevels = new double[] { 0.144, 0.236, 0.382, 0.5, 0.618, 0.707, 0.786,};
             double[] retracementValues = new double[retracementLevels.Length];
             for (int i = 0; i < retracementLevels.Length; i++)
             {
@@ -171,6 +178,158 @@ namespace CryptoResult.Controllers
 
             return model;
         }
+        public PriceModel FetchPrices(PriceModel model)
+        {
+            string url = "https://api.binance.com/api/v3/ticker/price";
+
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+
+            StreamReader streamReader = new StreamReader(response.GetResponseStream());
+            string responseString = streamReader.ReadToEnd();
+
+            JArray jsonArray = JArray.Parse(responseString);
+            foreach (var item in jsonArray)
+            {
+                string symbol = item["symbol"].ToString();
+                decimal price = (decimal)item["price"];
+
+                model.AddPrice(symbol, price);
+            }
+            return model;
+        }
+
+
+        public class PriceModel
+        {
+            private readonly Dictionary<string, List<decimal>> _prices = new Dictionary<string, List<decimal>>();
+
+            public void AddPricesFromKlines(CryptoDynamicModel cryptoModel, string symbol)
+            {
+                if (!_prices.ContainsKey(symbol))
+                {
+                    _prices[symbol] = new List<decimal>();
+                }
+
+                foreach (var price in cryptoModel.BinanceKlinesResponse.Values)
+                {
+                    _prices[symbol].Add(price);
+                }
+            }
+
+            public void AddPrice(string symbol, decimal price)
+            {
+                if (symbol.EndsWith("USDT"))
+                {
+                    if (!_prices.ContainsKey(symbol))
+                    {
+                        _prices[symbol] = new List<decimal>();
+                    }
+
+                    // Aynı fiyatın tekrar tekrar eklenmesini engelle
+                    if (_prices[symbol].LastOrDefault() != price)
+                    {
+                        _prices[symbol].Add(price);
+                    }
+                }
+            }
+
+            public decimal GetPrice(string symbol)
+            {
+                if (_prices.ContainsKey(symbol) && _prices[symbol].Count > 0)
+                {
+                    return _prices[symbol].Last(); // Son fiyatı döndürür
+                }
+                return 0;
+            }
+
+            public decimal GetMaxPrice(string symbol, int period)
+            {
+                if (_prices.ContainsKey(symbol) && _prices[symbol].Count >= period)
+                {
+                    var recentPrices = _prices[symbol]
+                        .Skip(Math.Max(0, _prices[symbol].Count - period)) // Dönem uzunluğu kadar son fiyatları al
+                        .ToList();
+
+                    return recentPrices.Max(); // Maksimum fiyatı döndür
+                }
+                else if (_prices.ContainsKey(symbol))
+                {
+                    return _prices[symbol].Max(); // Yeterli veri yoksa mevcut fiyatların maksimumunu döndür
+                }
+                return 0;
+            }
+
+            public decimal GetMinPrice(string symbol, int period)
+            {
+                if (_prices.ContainsKey(symbol) && _prices[symbol].Count >= period)
+                {
+                    var recentPrices = _prices[symbol]
+                        .Skip(Math.Max(0, _prices[symbol].Count - period)) // Dönem uzunluğu kadar son fiyatları al
+                        .ToList();
+
+                    return recentPrices.Min(); // Minimum fiyatı döndür
+                }
+                else if (_prices.ContainsKey(symbol))
+                {
+                    return _prices[symbol].Min(); // Yeterli veri yoksa mevcut fiyatların minimumunu döndür
+                }
+                return 0;
+            }
+        }
+      
+
+        public CryptoDynamicModel Task(CryptoDynamicModel viewModel)
+        {
+                var symbol = "BTCUSDT";
+                var cryptoModel = new CryptoDynamicModel();
+                cryptoModel = getBinanceKlines(symbol, "4h", 8, cryptoModel); // 52 adet 1 saatlik kline al
+
+                var priceModel = new PriceModel();
+                priceModel.AddPricesFromKlines(cryptoModel, symbol);
+
+                var currentPrice = priceModel.GetPrice(symbol);
+                var maxPrice = priceModel.GetMaxPrice(symbol, 52);
+                var minPrice = priceModel.GetMinPrice(symbol, 9);
+
+                var conversionLine = (maxPrice + minPrice) / 2;
+                var baseLine = (priceModel.GetMaxPrice(symbol, 26) + priceModel.GetMinPrice(symbol, 26)) / 2;
+                var leadingSpanA = (conversionLine + baseLine) / 2;
+                var leadingSpanB = (priceModel.GetMaxPrice(symbol, 52) + priceModel.GetMinPrice(symbol, 52)) / 2;
+
+                string signal;
+                decimal stopLossPrice = 0;
+                decimal stopLossPercentage = 0.02m; // Stop-loss yüzdesi
+
+                if (currentPrice > leadingSpanA && currentPrice > leadingSpanB)
+                {
+                    signal = "Alım sinyali: Fiyat bulutun üstünde.";
+                    stopLossPrice = currentPrice * (1 - stopLossPercentage);
+                }
+                else if (currentPrice < leadingSpanA && currentPrice < leadingSpanB)
+                {
+                    signal = "Satış sinyali: Fiyat bulutun altında.";
+                    stopLossPrice = currentPrice * (1 + stopLossPercentage);
+                }
+                else
+                {
+                    signal = "Nötr sinyal: Fiyat bulutun içinde veya trend belirsiz.";
+                }
+
+
+
+            viewModel.PriceViewModel.CurrentPrice = currentPrice;
+            viewModel.PriceViewModel.MaxPrice = maxPrice;
+            viewModel.PriceViewModel.MinPrice = minPrice;
+            viewModel.PriceViewModel.ConversionLine = conversionLine;
+            viewModel.PriceViewModel.BaseLine = baseLine;
+            viewModel.PriceViewModel.LeadingSpanA = leadingSpanA;
+            viewModel.PriceViewModel.LeadingSpanB = leadingSpanB;
+            viewModel.PriceViewModel.Signal = signal;
+            viewModel.PriceViewModel.StopLossPrice = stopLossPrice;
+
+            return viewModel;
+          }
 
         public CurrencyModel GetCurrency()
         {
@@ -219,4 +378,4 @@ namespace CryptoResult.Controllers
         }
 
     }
-}
+    }

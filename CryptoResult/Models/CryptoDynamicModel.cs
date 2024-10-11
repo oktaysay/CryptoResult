@@ -13,6 +13,8 @@ namespace CryptoResult.Models
         public Dictionary<string, double> FibDestek { get; set; }
         public Dictionary<string, double> FibDirenc { get; set; }
         public Dictionary<string, decimal> BinanceKlinesResponse { get; set; }
+        public Dictionary<string, decimal> BinanceResponse { get; set; }
+        public PriceViewModel PriceViewModel { get; set; }
 
         public CryptoDynamicModel()
         {
@@ -21,6 +23,8 @@ namespace CryptoResult.Models
             FibDestek = new Dictionary<string, double>();
             FibDirenc = new Dictionary<string, double>();
             BinanceKlinesResponse = new Dictionary<string, decimal>();
+            BinanceResponse = new Dictionary<string, decimal>();
+            PriceViewModel = new PriceViewModel();
         }
 
         public void AddPrice(string symbol, decimal price)
